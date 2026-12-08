@@ -36,6 +36,10 @@ jobs:
         env:
           MIX_ENV: prod
       - run: mix credo --strict
+      # Fails on dependencies with a known security advisory (mix_audit and Hex)
+      # or that are retired on Hex.
+      - run: mix deps.audit
+      - run: mix hex.audit
       - run: mix test
 
   dialyzer:
