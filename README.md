@@ -76,6 +76,18 @@ MyApp.Shards.run(org_id, &read_report/1, role: :replica, fallback: :primary)
 [epinault/shardex_demo](https://github.com/epinault/shardex_demo) — a Phoenix +
 LiveView app demonstrating tenant-based Postgres sharding with Shardex.
 
+## Development
+
+Dependency resolution uses a 7-day Hex cooldown (`hex: [cooldown: "7d"]` in
+`mix.exs`, Hex >= 2.6.0): releases published less than 7 days ago are ignored by
+`mix deps.get`/`mix deps.update`. Installs from `mix.lock` are unaffected, and the
+cooldown only applies to this repository, not to projects that depend on Shardex.
+To pull in an urgent fix sooner:
+
+```sh
+HEX_COOLDOWN=0d mix deps.update <pkg>
+```
+
 ## License
 
 MIT
