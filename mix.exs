@@ -16,6 +16,7 @@ defmodule Shardex.MixProject do
       description: "Route keys and batches to sharded pools: Ecto, Redis, Elasticsearch or anything with a child spec.",
       package: package(),
       docs: docs(),
+      hex: hex(),
       source_url: @source_url,
       dialyzer: [
         plt_add_apps: [:ecto, :redix],
@@ -50,6 +51,12 @@ defmodule Shardex.MixProject do
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:styler, "~> 1.12", only: [:dev, :test], runtime: false}
     ]
+  end
+
+  # Supply-chain hardening: ignore Hex releases published less than 7 days ago
+  # during dependency resolution. Needs Hex >= 2.6.0. Override with HEX_COOLDOWN.
+  defp hex do
+    [cooldown: "7d"]
   end
 
   defp aliases do

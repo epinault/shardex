@@ -27,6 +27,8 @@ jobs:
             deps
             _build
           key: ${{ runner.os }}-test-${{ hashFiles('mix.lock') }}
+      # Hex >= 2.6.0 is required for the `cooldown` setting in mix.exs.
+      - run: mix local.hex --force
       - run: mix deps.get
       - run: mix format --check-formatted
       - run: mix compile --warnings-as-errors
@@ -57,6 +59,8 @@ jobs:
             _build
             priv/plts
           key: ${{ runner.os }}-dialyzer-${{ hashFiles('mix.lock') }}
+      # Hex >= 2.6.0 is required for the `cooldown` setting in mix.exs.
+      - run: mix local.hex --force
       - run: mix deps.get
       - run: mix dialyzer
       - run: mix docs
