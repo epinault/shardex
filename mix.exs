@@ -25,6 +25,12 @@ defmodule Shardex.MixProject do
     ]
   end
 
+  # Same as a freshly generated Phoenix app: the precommit alias ends with
+  # "test", which Mix refuses to run in :dev, so run the whole alias in :test.
+  def cli do
+    [preferred_envs: [precommit: :test]]
+  end
+
   def application do
     [extra_applications: [:logger]]
   end
